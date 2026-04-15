@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LogScope | GZip Log Analyzer</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Log Analyzer</p>
+          <h1>Upload compressed logs, find frequent failures, inspect exact stack lines.</h1>
+          <p class="hero-copy">
+            LogScope accepts `.gz`, `.log`, and `.txt` files, counts log levels,
+            groups errors and exceptions by frequency, and lets you drill into the
+            exact lines, source files, and stack frames involved.
+          </p>
+        </div>
+        <aside class="hero-card">
+          <h2>Why gzip uploads?</h2>
+          <p>
+            Production logs are often large. Gzip keeps them smaller for upload while
+            preserving the full text for server-side analysis.
+          </p>
+          <ul>
+            <li>Lower upload size</li>
+            <li>Faster transfer</li>
+            <li>Same log content after decompression</li>
+          </ul>
+        </aside>
+      </div>
+    </header>
+
+    <main class="container app-shell">
+      <section class="upload-panel">
+        <form id="uploadForm" class="upload-form">
+          <label class="file-drop">
+            <input id="logFile" name="logFile" type="file" accept=".gz,.log,.txt" required />
+            <span>Select a gzip or text log file</span>
+            <small>Supported: `.gz`, `.log`, `.txt` up to 25 MB</small>
+          </label>
+          <button class="button" type="submit">Analyze Logs</button>
+        </form>
+        <p id="statusMessage" class="status-message"></p>
+      </section>
+
+      <section id="summarySection" class="hidden">
+        <div class="section-heading">
+          <p class="eyebrow">Summary</p>
+          <h2>Upload overview and frequency counts</h2>
+        </div>
+        <div id="summaryCards" class="summary-grid"></div>
+      </section>
+
+      <section id="levelSection" class="hidden">
+        <div class="section-heading">
+          <p class="eyebrow">Log Levels</p>
+          <h2>How often each log type appears</h2>
+        </div>
+        <div id="levelCards" class="summary-grid level-grid"></div>
+      </section>
+
+      <section id="errorsSection" class="hidden">
+        <div class="section-heading">
+          <p class="eyebrow">Exceptions and Errors</p>
+          <h2>Most frequent failures in this file</h2>
+        </div>
+        <div class="content-grid">
+          <div id="groupList" class="group-list"></div>
+          <div id="detailPanel" class="detail-panel">
+            <div class="empty-state">
+              <h3>Select an error group</h3>
+              <p>
+                Click an exception or error from the list to view the exact log lines,
+                stack frames, files, and line numbers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="guideSection" class="hidden">
+        <div class="section-heading">
+          <p class="eyebrow">Fix Guide</p>
+          <h2>AI or built-in Servlet, Service, DAO, and logging improvements</h2>
+        </div>
+        <div id="guidePanel" class="guide-panel">
+          <div class="empty-state">
+            <h3>Select an error group</h3>
+            <p>
+              Built-in guides cover a few common exceptions. When the server is configured
+              with `GROQ_API_KEY`, the analyzer can also generate AI guidance for any grouped failure.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="assistant-section">
+        <div class="section-heading">
+          <p class="eyebrow">App Assistant</p>
+          <h2>Ask only about this LogScope app</h2>
+          <p>
+            Ask about uploads, grouped errors, fix guides, supported files, limits, setup,
+            or the currently selected log result. Unrelated questions are rejected.
+          </p>
+        </div>
+        <div class="assistant-panel">
+          <div id="assistantMessages" class="assistant-messages">
+            <article class="assistant-bubble assistant-bubble-system">
+              I answer LogScope questions only.
+            </article>
+          </div>
+          <form id="assistantForm" class="assistant-form">
+            <label for="assistantQuestion" class="sr-only">Ask about this app</label>
+            <textarea
+              id="assistantQuestion"
+              name="assistantQuestion"
+              rows="3"
+              placeholder="Example: why is this error grouped together, what files can I upload, or how do I enable Groq?"
+              required
+            ></textarea>
+            <button class="button" type="submit">Ask AI</button>
+          </form>
+          <p id="assistantStatus" class="status-message"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./assets/app.js"></script>
+  </body>
+  </html>

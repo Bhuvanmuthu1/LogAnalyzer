@@ -1,0 +1,9 @@
+{
+  "name": "logscope-netlify",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/prepare-netlify.mjs",
+    "build:netlify": "node scripts/prepare-netlify.mjs"
+  }
+}
